@@ -234,6 +234,22 @@ def test_photoz_methods():
     # return ez
 
 
+def test_fit_at_zbest_parallel():
+    """
+    Call `fit_at_zbest` with ``par_skip`` smaller than the catalog, so that it
+    fits in a process pool, and check the result matches the serial fit.
+
+    The pool pickles the template interpolator, which fails with scipy 1.18.0.
+    """
+    ez.fit_at_zbest(n_proc=0, par_skip=10000)
+    chi2_serial = ez.chi2_best.copy()
+    coeffs_serial = ez.coeffs_best.copy()
+
+    ez.fit_at_zbest(n_proc=2, par_skip=4)
+    assert np.allclose(ez.chi2_best, chi2_serial)
+    assert np.allclose(ez.coeffs_best, coeffs_serial)
+
+
 def test_sps_parameters():
     """
     Derived parameters
