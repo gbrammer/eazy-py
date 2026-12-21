@@ -25,7 +25,7 @@ dependencies = [
     "matplotlib",
     "numpy",
     "peakutils",
-    "scipy<1.18", # 1.18 breaks hdf5 tools
+    "scipy!=1.18.0", # 1.18.0 cannot pickle interpolators (scipy/scipy#25489)
     "tqdm",
 ]
 
